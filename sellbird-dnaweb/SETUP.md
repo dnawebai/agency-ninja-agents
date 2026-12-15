@@ -25,30 +25,47 @@ Needs Python 3.11+ and Claude Pro/Max with `claude login` done.
 | `usage.quiet_hours.timezone` | Your timezone |
 | `compliance.postal_address` | **Required by US law (CAN-SPAM)**: street address, PO box or virtual mailbox |
 
-## 3. Keys in `~/sellbird/.env` (type them yourself; never paste into a chat)
+## 3. The $0 setup
 
-| Key | Why | Cost |
-|---|---|---|
-| `GMAIL_CLIENT_ID` / `GMAIL_CLIENT_SECRET`, then `sellbird gmail auth` | Send and read replies (Google Workspace, ~$7/mo) | |
-| `DATAFORSEO_LOGIN` / `DATAFORSEO_PASSWORD` | **Needed for ratings.** The free OpenStreetMap source has no star ratings or review counts | ~$0.37 per 1,000 businesses, $1 free credit |
-| `REOON_API_KEY` | Verifies addresses; without a verifier nothing is ever sent | 600 free/mo |
-| `HUNTER_API_KEY` (optional) | Finds the owner when the website doesn't name them | 25 free/mo |
+Everything below has a free tier with no card. The only thing you already pay for is
+your Claude Pro/Max plan.
 
-Warm the new mailbox for 2-4 weeks before sending (`sellbird warmup` checks it).
+| Job | Free option | Free allowance | Key in `~/sellbird/.env` |
+|---|---|---|---|
+| Find businesses **with Google ratings** | DataForSEO Google Maps | $1 sign-up credit ≈ 500 searches × up to 100 businesses | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` |
+| Backup, also with ratings | Scavio Google Maps | 50 credits ≈ 1,000 businesses | `SCAVIO_API_KEY` |
+| Unlimited, but **no ratings** | OpenStreetMap | unlimited, no key | (none) |
+| Verify email addresses | Reoon | 600 checks/month | `REOON_API_KEY` |
+| Find the owner when the site doesn't say | Hunter | 25 searches/month | `HUNTER_API_KEY` |
+| Send and read replies | A free Gmail account + a free Google Cloud OAuth client, then `sellbird gmail auth` | ~20-30 emails/day is safe | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET` |
+| Warm up the mailbox | Sellbird's built-in ramp: set `channels.email.warmup.start_date` to the day you create the mailbox | free | (none) |
+| Cold-email law check (optional) | Precleared | 10 checks/day without a key | (none) |
 
-## 4. Find businesses with weak Google ratings
+Type keys into `.env` yourself; never paste them into a chat.
+
+Free trade-offs: a free `@gmail.com` address lands in spam more often than a mailbox on its
+own domain, and Google may lock it if you push volume, so keep `max_daily_sends` around 20-30.
+Reoon's 600 checks a month is the real ceiling: about 600 people a month.
+
+## 4. Find businesses with weak Google ratings, for free
 
 ```bash
 cd ~/sellbird && source .venv/bin/activate
-sellbird discover --provider dataforseo_listings --estimate      # shows cost first
-sellbird discover --provider dataforseo_listings --max-spend 5.00    # a first slice
-sellbird discover --provider dataforseo_listings --max-spend 40.00   # full sweep
-sellbird dashboard
+sellbird discover --provider dataforseo_maps --estimate               # all 56 cities ≈ $1.57
+sellbird discover --provider dataforseo_maps --max-spend 1.00          # spends only the free $1
 ```
 
-A full sweep of all 56 cities × 14 search phrases is 784 searches, estimated at
-**about $38** on DataForSEO. `--max-spend` stops it at the amount you set, so start small.
-DataForSEO needs a $50 minimum deposit to go live.
+`--max-spend 1.00` stops at the free credit: about 500 of the 784 searches, which is still
+tens of thousands of businesses with their star rating and review count. That's far more than
+600 verified emails a month can reach. For the cities it didn't reach, run them later with
+`--city "Seattle, WA;Denver, CO"`.
+
+If DataForSEO won't run live searches on the trial credit, use the other two:
+
+```bash
+sellbird discover --provider scavio_maps --max-spend 0.50              # ~1,000 businesses, rated
+sellbird discover --provider osm                                       # unlimited, no ratings
+```
 
 In the dashboard, **Set up → Signals → cohort builder**, build the target list:
 
