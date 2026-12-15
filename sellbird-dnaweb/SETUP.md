@@ -21,7 +21,7 @@ Needs Python 3.11+ and Claude Pro/Max with `claude login` done.
 |---|---|
 | `persona.name`, `offer.meeting_owner` | The person who signs the emails |
 | `persona.email` | A mailbox on a **separate sending domain** (e.g. `getdnaweb.com`), never `dnaweb.ai` itself, so cold email can't hurt your main domain |
-| `icp.geography` + `geo_coordinates` | Cities to target (`"lat,lng,radius_km"`). Starter set is Miami, Tampa, Orlando |
+| `icp.geography` + `geo_coordinates` | Already set to the 56 largest US cities (30 km around each centre). Remove any you don't want |
 | `usage.quiet_hours.timezone` | Your timezone |
 | `compliance.postal_address` | **Required by US law (CAN-SPAM)**: street address, PO box or virtual mailbox |
 
@@ -41,9 +41,14 @@ Warm the new mailbox for 2-4 weeks before sending (`sellbird warmup` checks it).
 ```bash
 cd ~/sellbird && source .venv/bin/activate
 sellbird discover --provider dataforseo_listings --estimate      # shows cost first
-sellbird discover --provider dataforseo_listings --max-spend 2.00
+sellbird discover --provider dataforseo_listings --max-spend 5.00    # a first slice
+sellbird discover --provider dataforseo_listings --max-spend 40.00   # full sweep
 sellbird dashboard
 ```
+
+A full sweep of all 56 cities × 14 search phrases is 784 searches, estimated at
+**about $38** on DataForSEO. `--max-spend` stops it at the amount you set, so start small.
+DataForSEO needs a $50 minimum deposit to go live.
 
 In the dashboard, **Set up → Signals → cohort builder**, build the target list:
 
