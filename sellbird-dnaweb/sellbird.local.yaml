@@ -1,0 +1,238 @@
+# Sellbird config for DNA WEB (https://dnaweb.ai)
+# Target: local businesses whose Google rating / review count is holding them back.
+# Copy to the root of your Sellbird checkout as sellbird.local.yaml.
+# Lines marked TODO need your input before the first send.
+
+persona:
+  name: "TODO Your Name"                 # who signs the emails
+  company: "DNA WEB"
+  role: "Local Reputation Specialist"
+  email: "TODO you@your-sending-domain.com"   # a mailbox on a SECONDARY domain, not dnaweb.ai
+  linkedin: ""
+  tone: "plain-spoken, helpful, local-business friendly; no hype, no jargon"
+
+product:
+  name: "DNA WEB Grow & Protect"
+  description: >-
+    DNA WEB helps local businesses improve their Google rating and local visibility.
+    A free report compares their Google Business Profile, reviews and website with
+    nearby competitors and shows what to fix first. Grow sets them up to earn more
+    authentic Google reviews (branded, tested QR review sign + hosted review page,
+    Google Business Profile setup, local SEO and competitor audit). Protect adds
+    ReviewGuard monitoring and help disputing suspected fake reviews. Fully within
+    Google's review rules: every customer is asked the same way, and DNA WEB never
+    writes, buys or filters reviews.
+  pricing: "Free report; Grow US$49 one-time; Protect US$149/month per location"
+  key_benefits:
+    - "More genuine Google reviews from customers they already serve, via a tested QR review sign at the till or waiting area"
+    - "A higher, fresher star rating that wins more of the clicks and calls from Google Maps"
+    - "A side-by-side comparison with local competitors showing exactly what to fix first"
+    - "Help assessing and reporting suspected fake reviews, with organized evidence (Google decides removal)"
+    - "No technical or SEO knowledge needed: paste the Google Maps link and follow the plan"
+  objection_responses:
+    "too expensive": "Grow is US$49 once, not a retainer. One extra customer from Maps usually covers it. The report itself is free either way."
+    "already have a solution": "Makes sense. The free report will show how your profile stacks up against the three nearest competitors, so you can check whether it's working."
+    "not interested": "No problem. If it's useful later, the free report takes a minute: you just paste your Google Maps link."
+    "can you remove bad reviews": "Only Google can remove a review. We help spot ones that look like policy violations and put the evidence together for a report. Genuine bad reviews are best answered with a polite public reply, and outweighed by more real reviews."
+    "is this allowed by google": "Yes. Google lets you ask every customer for a review. What it forbids is fake or paid reviews and only asking happy customers. Our sign asks everyone the same way."
+    "do you write reviews": "Never. Only real customers review you, with their own stars and words, on Google itself."
+  offer:
+    primary: "Grow: US$49 one-time (audit, Google Business Profile setup, branded QR review sign and review page). Protect: US$149/month for monitoring and fake-review help."
+    entry: "a free one-page report comparing your Google rating, reviews and website with your three nearest competitors, with the first three fixes"
+    entry_ideas:
+      - "a free one-page report comparing your Google rating, reviews and website with your three nearest competitors, with the first three fixes"
+      - "a free mockup of a branded QR review sign for your counter, ready to print"
+      - "a free check of any review you suspect is fake, with whether it looks reportable under Google's rules"
+    goal: "get_reply"
+    booking_method: "ask_preference"
+    booking_url: ""                    # optional: your calendar link
+    meeting_duration: "15 minutes"
+    meeting_owner: "TODO Your Name"
+
+icp:
+  # Local businesses where Google stars drive the phone ringing.
+  industries:
+    - "dentist"
+    - "restaurant"
+    - "auto repair shop"
+    - "plumber"
+    - "HVAC contractor"
+    - "roofing contractor"
+    - "med spa"
+    - "hair salon"
+    - "chiropractor"
+    - "veterinarian"
+  company_size: "1-50 employees, single or few locations"
+  titles:
+    - "Owner"
+    - "Co-Owner"
+    - "Founder"
+    - "Practice Manager"
+    - "Office Manager"
+    - "General Manager"
+  geography:                           # TODO: swap in the cities you want to target
+    - "Miami, FL"
+    - "Tampa, FL"
+    - "Orlando, FL"
+  geo_coordinates:
+    "Miami, FL": "25.7617,-80.1918,30"
+    "Tampa, FL": "27.9506,-82.4572,30"
+    "Orlando, FL": "28.5384,-81.3789,30"
+  hiring_signals: []
+  keyword_variants:
+    "auto repair shop": ["mechanic", "car repair"]
+    "HVAC contractor": ["ac repair", "heating and cooling"]
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"          # gmail (recommended) | microsoft | smtp | instantly
+    max_daily_sends: 50
+    require_approval: true      # native: review in Outbox; Instantly: sending held
+    link_domains: ["dnaweb.ai"]       # main site, since you send from a secondary domain
+    # link_domains: ["mainsite.com"]   # your own sites besides the sending
+    #                                  # domain and booking link; on autopilot,
+    #                                  # an email linking elsewhere waits for you
+    # phone_numbers: ["+1 555 010 2000"]  # your own numbers; on autopilot, an
+    #                                  # email giving any other number waits for you
+    send_to_risky: false        # also send to catch-all domains (off = safest)
+    # min_write_score: 60       # only write for prospects Scout scored at
+    #                           # least this (0-100); 0 or unset = everyone
+    max_bounce_rate: 0.05       # pause all sending if bounces exceed this
+    # New sending domain? Set start_date to the day your warmup service went
+    # on: no cold email for min_days, then the cold cap climbs from
+    # start_sends by daily_increase a day up to max_daily_sends. Replies are
+    # never held. Gmail/Microsoft/SMTP only (Instantly has its own warmup).
+    # Check readiness any time with `sellbird warmup`.
+    # We recommend TrulyInbox for warmup: https://trulyinbox.com/?via=sellbird
+    # Connect it (`sellbird trulyinbox connect`) and `sellbird warmup` reads
+    # whether this mailbox is actually warmed.
+    warmup:
+      start_date: ""            # YYYY-MM-DD; blank = no ramp
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+      dkim_selector: ""         # only if your provider uses an unusual one
+    # Send cold email only in office hours in each recipient's own time zone,
+    # worked out from the company's location or the country Precleared finds.
+    # Anyone Sellbird can't place gets the window in usage.quiet_hours.timezone.
+    # Follow-ups move into the window; replies are never held. Quiet hours
+    # then stop prospecting and writing, not mail that's due.
+    # Gmail/Microsoft/SMTP only. Remove the # marks to switch it on.
+    # send_window:
+    #   start: "08:00"
+    #   end: "17:00"
+    #   weekdays_only: true      # Monday to Friday, in every country
+    #   recipient_timezone: true  # false: one zone for everyone (quiet_hours.timezone)
+    # A logo under every email, cold or reply: the email goes out as HTML
+    # with the image embedded. Blank logo = plain text, as before. If the
+    # file can't be used, approved email waits instead of going out without
+    # it. Gmail/Microsoft/SMTP only.
+    # Plain text usually lands better for cold email: images and HTML can push
+    # a new mailbox toward spam. Warm up first, and test placement after adding it.
+    signature:
+      logo: ""                  # PNG/JPEG/GIF up to 100 KB, e.g. "data/assets/logo.png"
+      width: 120                # display width in pixels
+      alt: ""                   # text when images are off; blank = persona.company
+      link: ""                  # optional web address the logo opens
+      direction: "auto"         # rtl for Hebrew or Arabic email
+  linkedin:
+    enabled: false             # explicit opt-in; credentials alone do not enable it
+    max_daily_connections: 20
+    max_daily_messages: 10
+
+usage:
+  max_daily_claude_percent: 80
+  heartbeat_interval_minutes: 15
+  quiet_hours:
+    start: "22:00"
+    end: "07:00"
+    timezone: "America/New_York"         # TODO: your timezone
+
+# Optional: check each new recipient with Precleared (precleared.dev) before
+# the first cold email: may cold marketing email go to this address under the
+# rules of the recipient's country (UK PECR, US CAN-SPAM, Canada's CASL,
+# Germany's UWG, France's CPCE and the rest of Precleared's fourteen)? Any other
+# answer holds the email back, with the reason in the Outbox. One check per
+# address; 10 a day free without a key. A free key (PRECLEARED_API_KEY in .env,
+# which `sellbird precleared-key` gets for you) allows 100 a day for its first 14
+# days, then 25. Applies to the native providers (gmail, microsoft, smtp). If all
+# your prospects are in one country, set prospect_country: Precleared uses it
+# only when it can't tell the country from the address, company records or the
+# company's website.
+compliance:
+  # Added under every cold email (never replies). US law (CAN-SPAM) requires a
+  # postal address you receive mail at: a street address, PO box or virtual
+  # mailbox. Until it's set, cold email still sends, with a warning.
+  postal_address: ""   # TODO REQUIRED (US CAN-SPAM): a street address, PO box or virtual mailbox
+  # Any wording works: Sellbird reads every reply for a request to stop.
+  opt_out_line: "Not interested? Just let me know and I won't email you again."
+  # Never email these, cold or in reply: competitors, your existing customers,
+  # anyone under a legal hold. An entry is an address or a domain, and a domain
+  # covers its subdomains ("acme.example" also blocks "mail.acme.example", but
+  # not "notacme.example"). Checked by the gate at send time, so it holds even
+  # for an email you already approved in the Outbox, and picked up by a running
+  # Sellbird at once. If you trained Sellbird, set it in sellbird.local.yaml instead:
+  # that file wins.
+  do_not_contact:
+    - "dnaweb.ai"            # never email yourself; add existing clients here
+  #   - "competitor.example"
+  #   - "jane@acme.example"
+  precleared:
+    enabled: false
+    sender_country: ""          # where your business is based: GB, US, CA, DE, FR, AU,
+                                # IE, NL, ES, IT, LV, AE, EG or QA
+    address_source: "unknown"   # published | bought | scraped | given | unknown
+    prospect_country: "US"      # optional, e.g. US if all your prospects are in one country
+    # Sellbird also tells Precleared the recipient's country when the company's
+    # location makes it certain, and the company's and person's names when
+    # it has them (see docs/precleared.md).
+
+# Optional: your own rules for the emails Sellbird drafts (length, structure,
+# what to say about the product, links, subject lines, sign-off), as a
+# markdown file. When set they replace the built-in shape (email 1 under 75
+# words, an observation and a question, no pitch). The send gate still holds
+# every email to 220 words and one link. skills/email_rules.md is gitignored.
+writer:
+  sequence_length: 3
+# writer:
+#   email_rules: "skills/email_rules.md"
+#   sequence_length: 3   # emails per sequence; no upper limit. Follow-ups stop on a reply, a booking or an opt-out.
+
+# Texts through your own Twilio account (keys go in .env). Off by default.
+# Only to people with a stored yes, never in quiet hours. See docs/texting.md.
+# texting:
+#   enabled: true
+#   quiet_hours: {start: "21:00", end: "08:00"}
+
+# Leads from your website form: your form tool emails each submission, and
+# Sellbird reads it from an inbox it already reads. List the address those
+# emails come from. Each lead gets a first answer that waits for you.
+# See docs/inbound-leads.md.
+# inbound:
+#   form_senders: ["forms@example.com"]
+
+# Brand mentions: where Sellbird looks for the terms you watch (add those
+# under Set up, Brand mentions). "web" uses your Serper or TinyFish key.
+# See docs/mentions.md.
+# mentions:
+#   sources: [hackernews, news, reddit, youtube, web]
+#   check_every_hours: 6
+
+# Tell another tool about every reply, new lead, booking and stage change.
+# Each request is signed with the secret in .env. See docs/events.md.
+# webhooks:
+#   - url: https://hooks.example.com/sellbird
+#     secret_env: SELLBIRD_WEBHOOK_SECRET
+#     events: [reply.received, meeting.booked]   # leave out for all four
+
+# When someone says yes to your offer, hand them to the system that delivers it:
+# one tool on its MCP server. See sellbird/handoff.py. Leave it out to handle it yourself.
+# handoff:
+#   mcp_url: https://example.com/mcp
+#   token_env: EXAMPLE_MCP_TOKEN          # the .env variable holding its bearer token
+#   tool: create_site
+#   arguments:
+#     company: "{company}"
+#     website: "{website}"
+#     email: "{email}"
